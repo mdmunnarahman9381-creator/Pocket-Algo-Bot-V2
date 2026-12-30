@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocket Algo Bot V2</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -16,7 +18,11 @@ radial-gradient(ellipse at 10% 0%,#481b83 0%,transparent 45%),
 radial-gradient(ellipse at 100% 50%,#172d80 0%,transparent 50%),
 #080512;
 }
-main{max-width:480px;margin:auto;padding:18px}
+main{
+max-width:480px;
+margin:auto;
+padding:18px;
+}
 header,.panel{
 background:linear-gradient(135deg,#ffffff15,#ffffff05);
 border:1px solid #b18aff40;
@@ -32,16 +38,29 @@ padding:14px;
 gap:12px;
 }
 .logo{
-width:58px;height:58px;
+width:58px;
+height:58px;
 border-radius:50%;
 object-fit:cover;
-  transform:scale(1.15);
+transform:scale(1.15);
 box-shadow:0 0 24px #a855f780;
 }
-.brand{font-size:19px;font-weight:800}
-small{color:#b7a6dc;font-size:11px}
-.panel{margin-top:20px;padding:22px}
-h2{font-size:22px;text-align:center}
+.brand{
+font-size:19px;
+font-weight:800;
+}
+small{
+color:#b7a6dc;
+font-size:11px;
+}
+.panel{
+margin-top:20px;
+padding:22px;
+}
+h2{
+font-size:22px;
+text-align:center;
+}
 .gradient{
 background:linear-gradient(90deg,#b78aff,#ed73ff,#75aaff);
 -webkit-background-clip:text;
@@ -65,13 +84,18 @@ color:white;
 font-size:14px;
 }
 button{cursor:pointer}
-.menu{width:44px;padding:10px}
+.menu{
+width:44px;
+padding:10px;
+}
 .times{
 display:grid;
 grid-template-columns:repeat(4,1fr);
 gap:8px;
 }
-.times button{padding:13px 3px}
+.times button{
+padding:13px 3px;
+}
 .active{
 background:linear-gradient(135deg,#9333ea,#4338ca);
 box-shadow:0 0 15px #9333ea55;
@@ -97,7 +121,10 @@ font-size:24px;
 font-weight:900;
 color:#c4a0ff;
 }
-#status{font-size:12px;color:#b9a8d7}
+#status{
+font-size:12px;
+color:#b9a8d7;
+}
 .track{
 height:8px;
 background:#ffffff15;
@@ -109,7 +136,9 @@ width:0;
 height:100%;
 background:linear-gradient(90deg,#c026d3,#6366f1);
 }
-#sidebar{display:none}
+#sidebar{
+display:none;
+}
 #sidebar button{
 margin:5px 0;
 text-align:left;
@@ -128,13 +157,16 @@ line-height:1.8;
 }
 </style>
 </head>
+
 <body>
 <main>
 
 <header>
 <img class="logo" id="logo" alt="PAL" hidden>
 <div>
-<div class="brand gradient">Pocket Algo Bot</div>
+<div class="brand gradient">
+Pocket Algo Bot
+</div>
 <small>PREMIUM OTC TERMINAL</small>
 </div>
 <button class="menu" onclick="toggleMenu()">☰</button>
@@ -148,9 +180,13 @@ line-height:1.8;
 
 <section class="panel">
 <h2 class="gradient">AI Signal Terminal</h2>
-<p class="status">● LIVE DATA NOT CONNECTED</p>
+
+<p class="status">
+● LIVE DATA NOT CONNECTED
+</p>
 
 <label>SELECT OTC MARKET</label>
+
 <select id="market">
 <option>AED/CNY OTC</option>
 <option>BHD/CNY OTC</option>
@@ -165,6 +201,7 @@ line-height:1.8;
 </select>
 
 <label>SELECT TIMEFRAME</label>
+
 <div class="times">
 <button onclick="setTime(this,5)">5s</button>
 <button class="active" onclick="setTime(this,15)">15s</button>
@@ -183,20 +220,29 @@ line-height:1.8;
 </div>
 
 <label>SIGNAL STRENGTH</label>
+
 <div class="track">
 <div id="strength"></div>
 </div>
-<p id="score">-- / 100</p>
 
+<p id="score">-- / 100</p>
 </section>
 
 <section class="panel" id="vip">
+
 <h2 class="gradient">VIP Activation</h2>
-<input id="key" type="password" placeholder="Enter your access key">
+
+<input id="key"
+type="password"
+placeholder="Enter your access key"
+autocomplete="off">
+
 <button class="primary" onclick="activate()">
 ACTIVATE ACCESS
 </button>
+
 <p id="accessStatus" class="status"></p>
+
 </section>
 
 <footer>
@@ -210,23 +256,32 @@ Live market connection pending
 </main>
 
 <script>
+
 let timeframe=15;
 
 async function loadLogo(){
-try{
-const owner=location.hostname.split('.')[0];
-const repo=location.pathname.split('/').filter(Boolean)[0];
 
-if(!repo || !location.hostname.endsWith('.github.io')) return;
+try{
+
+const owner=location.hostname.split('.')[0];
+
+const repo=location.pathname
+.split('/')
+.filter(Boolean)[0];
+
+if(!repo ||
+!location.hostname.endsWith('.github.io')) return;
 
 const url='https://api.github.com/repos/'+
 encodeURIComponent(owner)+'/'+
 encodeURIComponent(repo)+'/contents/';
 
 const response=await fetch(url);
+
 if(!response.ok)return;
 
 const files=await response.json();
+
 if(!Array.isArray(files))return;
 
 const images=files.filter(f=>
@@ -234,69 +289,217 @@ f.type==='file' &&
 /\.(png|jpg|jpeg|webp|gif)$/i.test(f.name)
 );
 
-const image=images.find(f=>/logo|pal/i.test(f.name))||images[0];
+const image=images.find(f=>
+/logo|pal/i.test(f.name)
+)||images[0];
 
 if(image){
+
 const logo=document.getElementById('logo');
+
 logo.onload=()=>logo.hidden=false;
+
 logo.src='./'+encodeURIComponent(image.name);
+
 }
+
 }catch(error){
+
 console.log('Logo not available');
+
 }
+
 }
 
 loadLogo();
 
 function toggleMenu(){
+
 const menu=document.getElementById('sidebar');
-menu.style.display=menu.style.display==='block'?'none':'block';
+
+menu.style.display=
+menu.style.display==='block'
+?'none':'block';
+
 }
 
 function setTime(button,seconds){
+
 timeframe=seconds;
-document.querySelectorAll('.times button').forEach(b=>
-b.classList.remove('active'));
+
+document.querySelectorAll('.times button')
+.forEach(b=>b.classList.remove('active'));
+
 button.classList.add('active');
+
 }
 
 function generate(){
-document.getElementById('signal').textContent='DATA UNAVAILABLE';
-document.getElementById('status').textContent='Authorized live OTC data source not connected.';
-document.getElementById('strength').style.width='0%';
-document.getElementById('score').textContent='-- / 100';
+
+document.getElementById('signal')
+.textContent='DATA UNAVAILABLE';
+
+document.getElementById('status')
+.textContent='Authorized live OTC data source not connected.';
+
+document.getElementById('strength')
+.style.width='0%';
+
+document.getElementById('score')
+.textContent='-- / 100';
+
 }
 
 function activate(){
-document.getElementById('accessStatus').textContent='Access verification server not connected.';
+
+document.getElementById('accessStatus')
+.textContent='Firebase loading. Try again shortly.';
+
 }
 
 function openVIP(){
-document.getElementById('vip').scrollIntoView({behavior:'smooth'});
+
+document.getElementById('vip')
+.scrollIntoView({behavior:'smooth'});
+
 }
 
 function notice(name){
+
 alert(name+' — Backend connection pending.');
+
 }
+
 </script>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+getAuth,
+signInAnonymously
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+updateDoc,
+getDocFromServer,
+serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyBYQ9dpq_JI7G4UdWprIU8xvEXpMqNB_zI",
+
+authDomain: "pocket-algo-bot-v2.firebaseapp.com",
+
+projectId: "pocket-algo-bot-v2",
+
+storageBucket: "pocket-algo-bot-v2.firebasestorage.app",
+
+messagingSenderId: "59257656898",
+
+appId: "1:59257656898:web:5afc15696f930e2bbabfdb"
+
+};
+
+const app=initializeApp(firebaseConfig);
+
+const auth=getAuth(app);
+
+const db=getFirestore(app);
+
+const status=document.getElementById('accessStatus');
+
+let busy=false;
+
+window.activate=async function(){
+
+if(busy)return;
+
+const key=document.getElementById('key')
+.value.trim().toUpperCase();
+
+if(!/^PAB-[A-F0-9]{32}$/.test(key)){
+
+status.style.color='#ff7777';
+
+status.textContent='Invalid key format.';
+
+return;
+
+}
+
+busy=true;
+
+status.style.color='#f6c477';
+
+status.textContent='Verifying license...';
+
+try{
+
+await auth.authStateReady();
+
+const user=auth.currentUser ||
+(await signInAnonymously(auth)).user;
+
+const ref=doc(db,'licenses',key);
+
+try{
+
+await updateDoc(ref,{
+
+usedBy:user.uid,
+
+activatedAt:serverTimestamp()
+
+});
+
+}catch(error){
+
+if(error.code!=='permission-denied')
+throw error;
+
+}
+
+const snap=await getDocFromServer(ref);
+
+if(
+!snap.exists() ||
+snap.data().active!==true ||
+snap.data().usedBy!==user.uid
+){
+
+throw Error('Invalid license');
+
+}
+
+status.style.color='#42ffb8';
+
+status.textContent=
+'✓ LICENSE VERIFIED — Live market connection pending.';
+
+}catch(error){
+
+status.style.color='#ff7777';
+
+status.textContent=
+'Activation failed: key unavailable or connection error.';
+
+}finally{
+
+busy=false;
+
+}
+
+};
+
+</script>
+
 </body>
 </html>
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyBYQ9dpq_JI7G4UdWprIU8xvEXpMqNB_zI",
-    authDomain: "pocket-algo-bot-v2.firebaseapp.com",
-    projectId: "pocket-algo-bot-v2",
-    storageBucket: "pocket-algo-bot-v2.firebasestorage.app",
-    messagingSenderId: "59257656898",
-    appId: "1:59257656898:web:5afc15696f930e2bbabfdb"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-</script>
