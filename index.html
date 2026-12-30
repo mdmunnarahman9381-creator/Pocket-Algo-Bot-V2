@@ -1,10 +1,9 @@
- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocket Algo Bot</title>
+<title>Pocket Algo Bot V2</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -12,91 +11,159 @@ margin:0;
 min-height:100vh;
 font-family:Arial,sans-serif;
 color:#fff;
-background:radial-gradient(ellipse at top,#203764,#080c18 65%);
+background:
+radial-gradient(ellipse at 10% 0%,#481b83 0%,transparent 45%),
+radial-gradient(ellipse at 100% 50%,#172d80 0%,transparent 50%),
+#080512;
 }
-main{max-width:480px;margin:auto;padding:20px}
-header{
-display:flex;align-items:center;
-justify-content:space-between;
-padding:14px;border-radius:24px;
-background:#ffffff12;
-border:1px solid #ffffff24;
-backdrop-filter:blur(20px)
-}
-.logo{font-size:32px}
-.brand{font-weight:bold;font-size:19px}
-small{color:#9aafcc}
-.panel{
-margin-top:20px;padding:22px;
+main{max-width:480px;margin:auto;padding:18px}
+header,.panel{
+background:linear-gradient(135deg,#ffffff15,#ffffff05);
+border:1px solid #b18aff40;
+backdrop-filter:blur(24px);
+box-shadow:0 10px 40px #0005;
 border-radius:26px;
-background:#ffffff0d;
-border:1px solid #ffffff22;
-backdrop-filter:blur(20px);
-box-shadow:0 12px 40px #0005
 }
-h2{text-align:center;font-size:22px}
-label{display:block;color:#a7b9d4;margin:18px 0 9px}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:14px;
+gap:12px;
+}
+.logo{
+width:58px;height:58px;
+border-radius:50%;
+object-fit:contain;
+box-shadow:0 0 24px #a855f780;
+}
+.brand{font-size:19px;font-weight:800}
+small{color:#b7a6dc;font-size:11px}
+.panel{margin-top:20px;padding:22px}
+h2{font-size:22px;text-align:center}
+.gradient{
+background:linear-gradient(90deg,#b78aff,#ed73ff,#75aaff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+label{
+display:block;
+margin:20px 0 10px;
+font-size:12px;
+color:#c6b5ec;
+letter-spacing:1px;
+}
 select,input,button{
-width:100%;padding:14px;
-border:1px solid #ffffff25;
-border-radius:14px;color:white;
-background:#17243b;font-size:15px
+width:100%;
+padding:14px;
+border-radius:15px;
+border:1px solid #a78bfa45;
+background:#171029;
+color:white;
+font-size:14px;
 }
 button{cursor:pointer}
-.primary{
-background:linear-gradient(120deg,#4169ef,#8c4cff);
-border:0;font-weight:bold;margin-top:20px
-}
-.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.times button{padding:12px 4px}
-.active{background:#465be8!important}
-.result{
-text-align:center;padding:24px 8px;
-margin-top:20px;background:#070d1c88;
-border-radius:20px
-}
-#signal{font-size:25px;font-weight:bold;color:#b7c8ed}
-#status{font-size:13px;color:#9caecb}
-.track{height:7px;background:#ffffff18;border-radius:10px;overflow:hidden}
-#strength{height:100%;width:0;background:#39e7a5}
 .menu{width:44px;padding:10px}
+.times{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+}
+.times button{padding:13px 3px}
+.active{
+background:linear-gradient(135deg,#9333ea,#4338ca);
+box-shadow:0 0 15px #9333ea55;
+}
+.primary{
+background:linear-gradient(110deg,#9333ea,#c026d3,#4355ed);
+border:0;
+margin-top:22px;
+font-weight:bold;
+letter-spacing:1px;
+box-shadow:0 0 25px #a855f740;
+}
+.result{
+margin-top:22px;
+padding:25px 10px;
+text-align:center;
+border:1px solid #a78bfa30;
+border-radius:22px;
+background:#08051399;
+}
+#signal{
+font-size:24px;
+font-weight:900;
+color:#c4a0ff;
+}
+#status{font-size:12px;color:#b9a8d7}
+.track{
+height:8px;
+background:#ffffff15;
+border-radius:20px;
+overflow:hidden;
+}
+#strength{
+width:0;
+height:100%;
+background:linear-gradient(90deg,#c026d3,#6366f1);
+}
 #sidebar{display:none}
-#sidebar button{margin:5px 0;text-align:left}
-footer{text-align:center;margin-top:24px;font-size:12px;color:#8295b4}
+#sidebar button{
+margin:5px 0;
+text-align:left;
+}
+.status{
+font-size:11px;
+color:#f6c477;
+text-align:center;
+}
+footer{
+text-align:center;
+font-size:11px;
+color:#a99ac5;
+padding:25px 0;
+line-height:1.8;
+}
 </style>
 </head>
 <body>
 <main>
+
 <header>
-<span class="logo">🤖</span>
+<img class="logo" id="logo" alt="PAL" hidden>
 <div>
-<div class="brand">Pocket Algo Bot</div>
-<small>OTC Market Analysis</small>
+<div class="brand gradient">Pocket Algo Bot</div>
+<small>PREMIUM OTC TERMINAL</small>
 </div>
 <button class="menu" onclick="toggleMenu()">☰</button>
 </header>
 
 <section class="panel" id="sidebar">
-<button onclick="notice('VIP Access')">💎 VIP Access</button>
+<button onclick="openVIP()">💎 VIP Access</button>
 <button onclick="notice('Profile')">👤 Profile</button>
 <button onclick="notice('Settings')">⚙ Settings</button>
 </section>
 
 <section class="panel">
-<h2>AI Signal Terminal</h2>
-<small>● Live data not connected</small>
+<h2 class="gradient">AI Signal Terminal</h2>
+<p class="status">● LIVE DATA NOT CONNECTED</p>
 
-<label>OTC Market</label>
+<label>SELECT OTC MARKET</label>
 <select id="market">
 <option>AED/CNY OTC</option>
+<option>BHD/CNY OTC</option>
 <option>EUR/USD OTC</option>
-<option>GBP/USD OTC</option>
-<option>USD/JPY OTC</option>
-<option>EUR/JPY OTC</option>
-<option>AUD/USD OTC</option>
+<option>NGN/USD OTC</option>
+<option>NZD/USD OTC</option>
+<option>USD/ARS OTC</option>
+<option>USD/BDT OTC</option>
+<option>USD/BRL OTC</option>
+<option>USD/CNH OTC</option>
+<option>USD/MYR OTC</option>
 </select>
 
-<label>Timeframe</label>
+<label>SELECT TIMEFRAME</label>
 <div class="times">
 <button onclick="setTime(this,5)">5s</button>
 <button class="active" onclick="setTime(this,15)">15s</button>
@@ -111,50 +178,100 @@ footer{text-align:center;margin-top:24px;font-size:12px;color:#8295b4}
 <div class="result">
 <small>MARKET DIRECTION</small>
 <p id="signal">STANDBY</p>
-<p id="status">Waiting for market data</p>
+<p id="status">Waiting for market connection</p>
 </div>
 
-<label>Signal Strength</label>
-<div class="track"><div id="strength"></div></div>
+<label>SIGNAL STRENGTH</label>
+<div class="track">
+<div id="strength"></div>
+</div>
 <p id="score">-- / 100</p>
+
 </section>
 
-<section class="panel">
-<h2>VIP Activation</h2>
-<input id="key" placeholder="Enter your access key" type="password">
-<button class="primary" onclick="activate()">ACTIVATE ACCESS</button>
-<p id="accessStatus"></p>
+<section class="panel" id="vip">
+<h2 class="gradient">VIP Activation</h2>
+<input id="key" type="password" placeholder="Enter your access key">
+<button class="primary" onclick="activate()">
+ACTIVATE ACCESS
+</button>
+<p id="accessStatus" class="status"></p>
 </section>
 
 <footer>
-Pocket Algo Bot • Interface Preview<br>
+POCKET ALGO BOT V2
+<br>
+Premium Interface Preview
+<br>
 Live market connection pending
 </footer>
+
 </main>
 
 <script>
 let timeframe=15;
+
+async function loadLogo(){
+try{
+const owner=location.hostname.split('.')[0];
+const repo=location.pathname.split('/').filter(Boolean)[0];
+
+if(!repo || !location.hostname.endsWith('.github.io')) return;
+
+const url='https://api.github.com/repos/'+
+encodeURIComponent(owner)+'/'+
+encodeURIComponent(repo)+'/contents/';
+
+const response=await fetch(url);
+if(!response.ok)return;
+
+const files=await response.json();
+if(!Array.isArray(files))return;
+
+const images=files.filter(f=>
+f.type==='file' &&
+/\.(png|jpg|jpeg|webp|gif)$/i.test(f.name)
+);
+
+const image=images.find(f=>/logo|pal/i.test(f.name))||images[0];
+
+if(image){
+const logo=document.getElementById('logo');
+logo.onload=()=>logo.hidden=false;
+logo.src='./'+encodeURIComponent(image.name);
+}
+}catch(error){
+console.log('Logo not available');
+}
+}
+
+loadLogo();
 
 function toggleMenu(){
 const menu=document.getElementById('sidebar');
 menu.style.display=menu.style.display==='block'?'none':'block';
 }
 
-function setTime(btn,seconds){
+function setTime(button,seconds){
 timeframe=seconds;
-document.querySelectorAll('.times button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
+document.querySelectorAll('.times button').forEach(b=>
+b.classList.remove('active'));
+button.classList.add('active');
 }
 
 function generate(){
 document.getElementById('signal').textContent='DATA UNAVAILABLE';
-document.getElementById('status').textContent='Connect an authorized live OTC data source first.';
+document.getElementById('status').textContent='Authorized live OTC data source not connected.';
 document.getElementById('strength').style.width='0%';
 document.getElementById('score').textContent='-- / 100';
 }
 
 function activate(){
-document.getElementById('accessStatus').textContent='License verification server not connected.';
+document.getElementById('accessStatus').textContent='Access verification server not connected.';
+}
+
+function openVIP(){
+document.getElementById('vip').scrollIntoView({behavior:'smooth'});
 }
 
 function notice(name){
