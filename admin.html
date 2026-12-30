@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Algo Bot V2 - Admin</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+padding:20px;
+background:#080e1b;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+.panel{
+max-width:480px;
+margin:25px auto;
+padding:22px;
+background:#121d30;
+border:1px solid #263d59;
+border-radius:22px;
+}
+h1{
+font-size:24px;
+color:#39d9ff;
+text-align:center;
+}
+.subtitle{
+text-align:center;
+color:#a5b9cf;
+}
+input,button{
+width:100%;
+padding:14px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid #344761;
+font-size:16px;
+}
+input{
+background:#091322;
+color:white;
+}
+button{
+background:#39d9ff;
+color:#071321;
+font-weight:bold;
+cursor:pointer;
+}
+button:disabled{opacity:.5}
+.item{
+background:#091322;
+padding:14px;
+margin-top:12px;
+border-radius:12px;
+overflow-wrap:anywhere;
+}
+.status{color:#65e6ad}
+.disabled{color:#ff7777}
+#message{white-space:pre-wrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="panel">
+<h1>POCKET ALGO BOT V2</h1>
+<p class="subtitle">Secure Admin Panel</p>
+
+<form id="login">
+<input id="email" type="email"
+placeholder="Admin Email" required>
+<input id="password" type="password"
+placeholder="Admin Password" required>
+<button type="submit">Admin Login</button>
+</form>
+
+<div id="dashboard" hidden>
+<p class="status">Admin Access Verified</p>
+<button id="generate">Generate License Key</button>
+<h3>License Management</h3>
+<div id="licenses"></div>
+<button id="logout">Logout</button>
+</div>
+
+<p id="message" role="status"></p>
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+signOut,
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+getDoc,
+setDoc,
+updateDoc,
+collection,
+onSnapshot,
+serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyBYQ9dpq_JI7G4UdWprIU8xvEXpMqNB_zI",
+authDomain: "pocket-algo-bot-v2.firebaseapp.com",
+projectId: "pocket-algo-bot-v2",
+storageBucket: "pocket-algo-bot-v2.firebasestorage.app",
+messagingSenderId: "59257656898",
+appId: "1:59257656898:web:5afc15696f930e2bbabfdb"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let unsubscribe = null;
+let verifiedUid = null;
+
+function message(text){
+$("message").textContent = text;
+}
+
+$("login").onsubmit = async e => {
+e.preventDefault();
+
+try{
+await signInWithEmailAndPassword(
+auth,
+$("email").value.trim(),
+$("password").value
+);
+
+$("password").value = "";
+
+}catch(error){
+message("Login failed: " + error.message);
+}
+};
+
+onAuthStateChanged(auth,async user=>{
+
+if(unsubscribe) unsubscribe();
+
+unsubscribe = null;
+verifiedUid = null;
+
+$("dashboard").hidden = true;
+$("login").hidden = false;
+$("licenses").replaceChildren();
+
+if(!user) return;
+
+try{
+
+const admin = await getDoc(
+doc(db,"admins",user.uid)
+);
+
+if(auth.currentUser?.uid !== user.uid) return;
+
+if(!admin.exists() ||
+admin.data().role !== "admin"){
+
+await signOut(auth);
+message("Admin access denied.");
+return;
+
+}
+
+verifiedUid = user.uid;
+
+$("login").hidden = true;
+$("dashboard").hidden = false;
+
+message("Login successful.");
+
+unsubscribe = onSnapshot(
+collection(db,"licenses"),
+snapshot=>{
+
+$("licenses").replaceChildren();
+
+snapshot.forEach(record=>{
+
+const data = record.data();
+
+const item = document.createElement("div");
+item.className = "item";
+
+const key = document.createElement("p");
+key.textContent = record.id;
+
+const status = document.createElement("p");
+status.textContent = data.active
+? "ACTIVE" : "DISABLED";
+
+status.className = data.active
+? "status" : "disabled";
+
+const copy = document.createElement("button");
+copy.textContent = "Copy License";
+
+copy.onclick = async ()=>{
+
+try{
+await navigator.clipboard.writeText(record.id);
+message("License copied successfully.");
+}catch(error){
+message("Copy failed. Select the key manually.");
+}
+
+};
+
+const toggle = document.createElement("button");
+
+toggle.textContent = data.active
+? "Disable License" : "Enable License";
+
+toggle.onclick = async ()=>{
+
+try{
+
+await updateDoc(
+doc(db,"licenses",record.id),
+{active:!data.active}
+);
+
+message("License updated.");
+
+}catch(error){
+message(error.message);
+}
+
+};
+
+item.append(key,status,copy,toggle);
+$("licenses").append(item);
+
+});
+
+},
+error=>message(error.message)
+);
+
+}catch(error){
+message(error.message);
+}
+
+});
+
+$("generate").onclick = async ()=>{
+
+if(!verifiedUid ||
+auth.currentUser?.uid !== verifiedUid) return;
+
+$("generate").disabled = true;
+
+try{
+
+const key = "PAB-" + Array.from(
+crypto.getRandomValues(new Uint8Array(16)),
+n=>n.toString(16).padStart(2,"0")
+).join("").toUpperCase();
+
+await setDoc(
+doc(db,"licenses",key),
+{
+active:true,
+createdAt:serverTimestamp(),
+createdBy:verifiedUid
+}
+);
+
+message("License created successfully.");
+
+}catch(error){
+message(error.message);
+}finally{
+$("generate").disabled = false;
+}
+
+};
+
+$("logout").onclick = async ()=>{
+
+try{
+await signOut(auth);
+message("Logged out.");
+}catch(error){
+message(error.message);
+}
+
+};
+
+</script>
+</body>
+</html>
